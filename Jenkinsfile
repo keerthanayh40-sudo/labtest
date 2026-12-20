@@ -12,13 +12,13 @@ pipeline {
                 checkout scm
             }
         }
+stage('2. Application Build & Test') {
+    steps {
+        bat '"C:\\Users\\keert\\AppData\\Local\\Programs\\Python\\Python314\\python.exe" --version'
 
-        stage('2. Application Build & Test') {
-            steps {
-                     bat '"C:\\Users\\keert\\AppData\\Local\\Programs\\Python\\Python312\\python.exe" app.py'
-            }
-        }
-
+        bat '"C:\\Users\\keert\\AppData\\Local\\Programs\\Python\\Python314\\python.exe" app.py'
+    }
+}
         stage('3. Build & Tag Docker Image') {
             steps {
                 bat "docker build -t ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} ."
